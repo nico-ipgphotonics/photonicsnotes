@@ -69,3 +69,4 @@ Verifica sempre valori DNS e procedura nella documentazione GitHub vigente:
 - Contenuti tecnici da revisionare e ampliare nel tempo.
 - Norme citate da verificare nelle edizioni vigenti; il sito non è consulenza legale o di conformità.
 - Non pubblicare informazioni interne aziendali, dati cliente o contenuti coperti da copyright.
+- Deploy GitHub Pages standard: branch `main`, cartella root.
