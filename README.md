@@ -1,6 +1,6 @@
 # Photonics Notes
 
-Sito statico indipendente di appunti tecnici su laser industriali: concetti, sorgenti in fibra, materiali e gas di processo, calcoli, ottiche gaussiane, sicurezza e normativa.
+Sito statico indipendente di appunti tecnici su laser industriali: concetti, sorgenti in fibra, fisica del fascio, ottiche gaussiane, sicurezza e normativa, materiali e gas di processo, calcolatori.
 
 Repository pubblico GitHub: `nico-ipgphotonics/photonicsnotes`.
 
@@ -9,19 +9,19 @@ Nessun riferimento personale nei contenuti e nessuna affiliazione ad aziende del
 ## Struttura
 
 - `index.html` — home e glossario essenziale
-- `concetti.html` — concetti del laser, storia, CO₂ e fibra
-- `fibra.html` — tipologie di sorgenti in fibra e applicazioni
-- `materiali-gas.html` — metalli, assorbimento e gas di processo
-- `calcoli.html` — teoria: BPP, M², NA, fluenza, irradianza, conversioni
-- `calcolatori.html` — indice dei calcolatori, uno strumento per pagina:
-  - `calc-bpp-m2.html` — BPP ↔ M²
-  - `calc-spot-rayleigh.html` — spot focale, Rayleigh, profondità di fuoco
-  - `calc-spot-bpp-na.html` — spot da BPP/focale, core di fibra o NA
-  - `calc-impulso.html` — energia impulso, potenza di picco, fluenza
-  - `calc-irradianza.html` — irradianza media/di picco, gaussiano e top-hat
-  - `calc-dual-use.html` — verifica orientativa dual use voce 6A005 (Reg. delegato UE 2026/2288, in vigore dal 20/11/2026); non è consulenza legale
-- `ottiche-gaussiane.html` — waist, Rayleigh, divergenza, focalizzazione
-- `sicurezza-normativa.html` — classi laser, DPI, norme e Regolamento Macchine
+- `01-concetti.html` — concetti del laser, storia, CO₂ e fibra
+- `02-fibra.html` — tipologie di sorgenti in fibra e applicazioni
+- `03-fisica-del-fascio.html` — teoria: grandezze, formule e unità di misura (BPP, M², NA, fluenza, irradianza, conversioni)
+- `04-ottiche-gaussiane.html` — waist, Rayleigh, divergenza, focalizzazione
+- `05-sicurezza-normativa.html` — classi laser, DPI, norme e Regolamento Macchine
+- `06-materiali-gas.html` — metalli, assorbimento e gas di processo
+- `07-calcolatori.html` — indice dei calcolatori, uno strumento per pagina:
+  - `07.1-calc-bpp-m2.html` — BPP ↔ M²
+  - `07.2-calc-spot-rayleigh.html` — spot focale, Rayleigh, profondità di fuoco
+  - `07.3-calc-spot-bpp-na.html` — spot da BPP/focale, core di fibra o NA
+  - `07.4-calc-impulso-fluenza.html` — energia impulso, potenza di picco, fluenza
+  - `07.5-calc-irradianza.html` — irradianza media/di picco, gaussiano e top-hat
+  - `07.6-calc-dual-use.html` — verifica orientativa dual use voce 6A005 (Reg. delegato UE 2026/2288, in vigore dal 20/11/2026); non è consulenza legale
 - `assets/style.css`, `assets/app.js` — stile, ricerca interna e calcolatori
 - `.nojekyll` — dice a GitHub Pages di servire i file così come sono, senza elaborazione Jekyll
 

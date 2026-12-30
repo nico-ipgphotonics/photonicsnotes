@@ -1,19 +1,19 @@
 'use strict';
 /* Photonics Notes — ricerca interna, calcolatori, verifica dual use 6A005 (orientativa) */
 const INDEX=[
- {t:'Concetti del laser',u:'concetti.html',d:'Emissione stimolata, storia, CO₂ e fibra',k:'laser storia co2 fibra emissione stimolata cavità pompaggio'},
- {t:'Sorgenti in fibra',u:'fibra.html',d:'CW, QCW, MOPA, ultrafast e applicazioni',k:'cw qcw mopa nanosecondi ultrafast verde uv applicazioni taglio saldatura marcatura'},
- {t:'Materiali e gas di processo',u:'materiali-gas.html',d:'Metalli, assorbimento, ossigeno, azoto, argon',k:'acciaio inox alluminio rame ottone titanio gas ossigeno azoto argon aria elio'},
- {t:'Calcoli e unità di misura',u:'calcoli.html',d:'BPP, M², NA, fluenza, irradianza',k:'bpp m2 apertura numerica fluenza irradianza potenza picco energia'},
- {t:'Calcolatori',u:'calcolatori.html',d:'Tutti gli strumenti di calcolo',k:'calcolatori calcolatore strumenti spot rayleigh impulso irradianza dual use'},
- {t:'Calcolatore BPP e M²',u:'calc-bpp-m2.html',d:'Da BPP a M² e viceversa',k:'bpp m2 qualità fascio diffrazione calcolatore'},
- {t:'Calcolatore spot e Rayleigh',u:'calc-spot-rayleigh.html',d:'Spot focale, Rayleigh, profondità di fuoco',k:'spot focale rayleigh profondità fuoco calcolatore'},
- {t:'Calcolatore spot da BPP, NA o fibra',u:'calc-spot-bpp-na.html',d:'Spot da BPP, core fibra o NA',k:'spot bpp na apertura numerica core fibra ingrandimento calcolatore'},
- {t:'Calcolatore impulso e fluenza',u:'calc-impulso.html',d:'Energia, picco e fluenza',k:'impulso energia potenza picco fluenza calcolatore'},
- {t:'Calcolatore irradianza',u:'calc-irradianza.html',d:'Potenza per superficie, gaussiano e top-hat',k:'irradianza intensità w/cm2 mw/cm2 gaussiano top-hat calcolatore'},
- {t:'Verifica dual use 6A005',u:'calc-dual-use.html',d:'Soglie export laser 2026, Allegato I UE',k:'dual use export 6a005 controllo esportazioni licenza uama calcolatore'},
- {t:'Ottiche gaussiane',u:'ottiche-gaussiane.html',d:'Waist, Rayleigh, divergenza, focalizzazione',k:'gaussiano waist rayleigh divergenza lente fibra accoppiamento aberrazioni'},
- {t:'Sicurezza e normativa',u:'sicurezza-normativa.html',d:'Classi laser, DPI, norme e macchine',k:'sicurezza classi dpi occhiali od mpe en 60825 iso 11553 regolamento macchine ce'}
+ {t:'Concetti del laser',u:'01-concetti.html',d:'Emissione stimolata, storia, CO₂ e fibra',k:'laser storia co2 fibra emissione stimolata cavità pompaggio'},
+ {t:'Sorgenti in fibra',u:'02-fibra.html',d:'CW, QCW, MOPA, ultrafast e applicazioni',k:'cw qcw mopa nanosecondi ultrafast verde uv applicazioni taglio saldatura marcatura'},
+ {t:'Fisica del fascio',u:'03-fisica-del-fascio.html',d:'BPP, M², NA, fluenza, irradianza',k:'bpp m2 apertura numerica fluenza irradianza potenza picco energia'},
+ {t:'Ottiche gaussiane',u:'04-ottiche-gaussiane.html',d:'Waist, Rayleigh, divergenza, focalizzazione',k:'gaussiano waist rayleigh divergenza lente fibra accoppiamento aberrazioni'},
+ {t:'Sicurezza e normativa',u:'05-sicurezza-normativa.html',d:'Classi laser, DPI, norme e macchine',k:'sicurezza classi dpi occhiali od mpe en 60825 iso 11553 regolamento macchine ce'},
+ {t:'Materiali e gas di processo',u:'06-materiali-gas.html',d:'Metalli, assorbimento, ossigeno, azoto, argon',k:'acciaio inox alluminio rame ottone titanio gas ossigeno azoto argon aria elio'},
+ {t:'Calcolatori',u:'07-calcolatori.html',d:'Tutti gli strumenti di calcolo',k:'calcolatori calcolatore strumenti spot rayleigh impulso irradianza dual use'},
+ {t:'Calcolatore BPP e M²',u:'07.1-calc-bpp-m2.html',d:'Da BPP a M² e viceversa',k:'bpp m2 qualità fascio diffrazione calcolatore'},
+ {t:'Calcolatore spot e Rayleigh',u:'07.2-calc-spot-rayleigh.html',d:'Spot focale, Rayleigh, profondità di fuoco',k:'spot focale rayleigh profondità fuoco calcolatore'},
+ {t:'Calcolatore spot da BPP, NA o fibra',u:'07.3-calc-spot-bpp-na.html',d:'Spot da BPP, core fibra o NA',k:'spot bpp na apertura numerica core fibra ingrandimento calcolatore'},
+ {t:'Calcolatore impulso e fluenza',u:'07.4-calc-impulso-fluenza.html',d:'Energia, picco e fluenza',k:'impulso energia potenza picco fluenza calcolatore'},
+ {t:'Calcolatore irradianza',u:'07.5-calc-irradianza.html',d:'Potenza per superficie, gaussiano e top-hat',k:'irradianza intensità w/cm2 mw/cm2 gaussiano top-hat calcolatore'},
+ {t:'Verifica dual use 6A005',u:'07.6-calc-dual-use.html',d:'Soglie export laser 2026, Allegato I UE',k:'dual use export 6a005 controllo esportazioni licenza uama calcolatore'}
 ];
 const fmt=(v,u='')=>Number.isFinite(v)?v.toLocaleString('it-IT',{maximumSignificantDigits:5})+(u?' '+u:''):'—';
 
