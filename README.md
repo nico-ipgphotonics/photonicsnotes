@@ -12,7 +12,14 @@ Nessun riferimento personale nei contenuti e nessuna affiliazione ad aziende del
 - `concetti.html` — concetti del laser, storia, CO₂ e fibra
 - `fibra.html` — tipologie di sorgenti in fibra e applicazioni
 - `materiali-gas.html` — metalli, assorbimento e gas di processo
-- `calcoli.html` — BPP, M², NA, fluenza e calcolatori interattivi
+- `calcoli.html` — teoria: BPP, M², NA, fluenza, irradianza, conversioni
+- `calcolatori.html` — indice dei calcolatori, uno strumento per pagina:
+  - `calc-bpp-m2.html` — BPP ↔ M²
+  - `calc-spot-rayleigh.html` — spot focale, Rayleigh, profondità di fuoco
+  - `calc-spot-bpp-na.html` — spot da BPP/focale, core di fibra o NA
+  - `calc-impulso.html` — energia impulso, potenza di picco, fluenza
+  - `calc-irradianza.html` — irradianza media/di picco, gaussiano e top-hat
+  - `calc-dual-use.html` — verifica orientativa dual use voce 6A005 (Reg. delegato UE 2026/2288, in vigore dal 20/11/2026); non è consulenza legale
 - `ottiche-gaussiane.html` — waist, Rayleigh, divergenza, focalizzazione
 - `sicurezza-normativa.html` — classi laser, DPI, norme e Regolamento Macchine
 - `assets/style.css`, `assets/app.js` — stile, ricerca interna e calcolatori
