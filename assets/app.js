@@ -174,6 +174,41 @@ if(typeof document!=='undefined'){
      btn.setAttribute('aria-expanded',open?'true':'false');
    });
  });
+ const navItems=[...document.querySelectorAll('.nav-item.has-submenu')];
+ const setNavItem=(item,open)=>{
+   item.classList.toggle('open',open);
+   item.querySelector('.nav-category')?.setAttribute('aria-expanded',open?'true':'false');
+ };
+ const closeNavItems=except=>navItems.forEach(item=>{if(item!==except)setNavItem(item,false);});
+ const mobileNav=window.matchMedia('(max-width: 900px)');
+ const syncNavMode=()=>navItems.forEach(item=>{item.classList.remove('is-closed');setNavItem(item,mobileNav.matches);});
+ navItems.forEach(item=>{
+   const button=item.querySelector('.nav-category');
+   button?.addEventListener('click',()=>{
+     const open=!item.classList.contains('open');
+     if(!mobileNav.matches)closeNavItems(item);
+     item.classList.toggle('is-closed',!open&&!mobileNav.matches);
+     setNavItem(item,open);
+   });
+   item.addEventListener('mouseenter',()=>{if(!mobileNav.matches&&!item.classList.contains('is-closed')){closeNavItems(item);setNavItem(item,true);}});
+   item.addEventListener('mouseleave',()=>{if(!mobileNav.matches){if(!item.contains(document.activeElement))setNavItem(item,false);if(!item.contains(document.activeElement))item.classList.remove('is-closed');}});
+   item.addEventListener('focusin',()=>{if(!mobileNav.matches&&!item.classList.contains('is-closed')){closeNavItems(item);setNavItem(item,true);}});
+   item.addEventListener('focusout',event=>{
+     if(!mobileNav.matches&&!item.contains(event.relatedTarget)){setNavItem(item,false);item.classList.remove('is-closed');}
+   });
+   item.addEventListener('keydown',event=>{
+     if(event.key==='Escape'){
+       item.classList.add('is-closed');
+       setNavItem(item,false);
+       button?.focus();
+     }
+   });
+ });
+ document.addEventListener('click',event=>{
+   if(!mobileNav.matches&&!event.target.closest('.nav-item.has-submenu'))closeNavItems();
+ });
+ mobileNav.addEventListener?.('change',syncNavMode);
+ syncNavMode();
  document.querySelectorAll('[data-search]').forEach(input=>{
   const box=input.parentElement.querySelector('.search-results');
   input.addEventListener('input',()=>{

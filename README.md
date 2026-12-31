@@ -29,6 +29,8 @@ Nessun riferimento personale nei contenuti e nessuna affiliazione ad aziende del
 
 HTML/CSS/JS vanilla: nessuna build, nessuna dipendenza esterna obbligatoria, nessun workflow GitHub Actions necessario.
 
+Navigazione principale raggruppata in cinque categorie: Fondamenti, Fascio e ottica, Materiali, Sicurezza e normativa, Strumenti.
+
 ## Pubblicazione su GitHub Pages
 
 Pubblicazione diretta dal branch, senza GitHub Actions:
