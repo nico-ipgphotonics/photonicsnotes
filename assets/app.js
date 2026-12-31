@@ -2,14 +2,14 @@
 /* Photonics Notes — ricerca interna, calcolatori, verifica dual use 6A005 (orientativa) */
 const INDEX=[
  {t:'Concetti del laser',u:'01-concetti.html',d:'Emissione stimolata, storia, CO₂ e fibra',k:'laser storia co2 fibra emissione stimolata cavità pompaggio'},
- {t:'Sorgenti in fibra',u:'02-fibra.html',d:'CW, QCW, MOPA, ultrafast e applicazioni',k:'cw qcw mopa nanosecondi ultrafast verde uv applicazioni taglio saldatura marcatura fibre drogate yb er tm ho nd'},
+ {t:'Sorgenti laser e tecnologie',u:'02-fibra.html',d:'CW, QCW, MOPA, Q-switched, ultrafast, verde/UV, diodi diretti',k:'sorgenti tecnologia fibra iterbio yb cw qcw mopa q-switched ultrafast picosecondi femtosecondi seed risonatore duty cycle verde uv diodi diretti taglio saldatura marcatura'},
  {t:'Fisica del fascio',u:'03-fisica-del-fascio.html',d:'BPP, M², NA, fluenza, irradianza',k:'bpp m2 apertura numerica fluenza irradianza potenza picco energia'},
  {t:'Ottiche gaussiane',u:'04-ottiche-gaussiane.html',d:'Waist, Rayleigh, divergenza, focalizzazione',k:'gaussiano waist rayleigh divergenza lente fibra accoppiamento aberrazioni'},
  {t:'Sicurezza e normativa',u:'05-sicurezza-normativa.html',d:'Classi laser, DPI, norme, macchine e dual use 6A005',k:'sicurezza classi dpi occhiali od mpe en 60825 iso 11553 regolamento macchine ce dual use 6a005 export control uama eur-lex'},
  {t:'Materiali e gas di processo',u:'06-materiali-gas.html',d:'Metalli, assorbimento, ossigeno, azoto, argon',k:'acciaio inox alluminio rame ottone titanio gas ossigeno azoto argon aria elio'},
  {t:'Tavola periodica',u:'07-tavola-periodica.html',d:'118 elementi, categorie, laser e metallurgia',k:'tavola periodica elementi iterbio erbio tulio neodimio ferro cromo nichel rame alluminio titanio'},
  {t:'Metallurgia e sigle AISI',u:'06-materiali-gas.html',d:'Acciai 304 316 430, alluminio, rame, titanio',k:'metallurgia aisi 304 316 430 410 420 inox en uni alluminio rame ottone titanio nichel superleghe'},
- {t:'Fibre drogate',u:'02-fibra.html',d:'Yb Er Tm Ho Nd, core cladding, fotodarkening',k:'fibre drogate droganti iterbio erbio tulio olmio neodimio core cladding fotodarkening codroganti'},
+ {t:'Fibre drogate',u:'02-fibra.html#fibre-drogate',d:'Yb Er Tm Ho Nd, core cladding, fotodarkening',k:'fibre drogate droganti iterbio erbio tulio olmio neodimio core cladding fotodarkening codroganti'},
  {t:'Calcolatori',u:'08-calcolatori.html',d:'Tutti gli strumenti di calcolo',k:'calcolatori calcolatore strumenti spot rayleigh impulso irradianza dual use'},
  {t:'Calcolatore BPP e M²',u:'08.1-calc-bpp-m2.html',d:'Da BPP a M² e viceversa',k:'bpp m2 qualità fascio diffrazione calcolatore'},
  {t:'Calcolatore spot e Rayleigh',u:'08.2-calc-spot-rayleigh.html',d:'Spot focale, Rayleigh, profondità di fuoco',k:'spot focale rayleigh profondità fuoco calcolatore'},

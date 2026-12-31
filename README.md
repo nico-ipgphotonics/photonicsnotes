@@ -10,7 +10,7 @@ Nessun riferimento personale nei contenuti e nessuna affiliazione ad aziende del
 
 - `index.html` — home e glossario essenziale
 - `01-concetti.html` — concetti del laser, storia, CO₂ e fibra
-- `02-fibra.html` — tipologie di sorgenti in fibra e applicazioni
+- `02-fibra.html` — tecnologie delle sorgenti: CW, QCW, MOPA, Q-switched, ultrafast, verde/UV, diodi diretti e fibre drogate
 - `03-fisica-del-fascio.html` — teoria: grandezze, formule e unità di misura (BPP, M², NA, fluenza, irradianza, conversioni)
 - `04-ottiche-gaussiane.html` — waist, Rayleigh, divergenza, focalizzazione
 - `05-sicurezza-normativa.html` — classi laser, DPI, norme, Regolamento Macchine e dual use 6A005 con collegamenti EUR-Lex ufficiali
@@ -71,7 +71,7 @@ Valori DNS e procedura devono essere verificati nella documentazione GitHub vige
 ## Struttura
 
 - `01-concetti.html` — Concetti del laser
-- `02-fibra.html` — Sorgenti in fibra, incluse fibre drogate
+- `02-fibra.html` — Sorgenti laser e tecnologie
 - `03-fisica-del-fascio.html` — Fisica del fascio
 - `04-ottiche-gaussiane.html` — Ottiche gaussiane
 - `05-sicurezza-normativa.html` — Sicurezza e normativa
