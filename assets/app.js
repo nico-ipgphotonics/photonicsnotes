@@ -1,23 +1,6 @@
 'use strict';
 /* Photonics Notes — ricerca interna, calcolatori, verifica dual use 6A005 (orientativa) */
-const INDEX=[
- {t:'Concetti del laser',u:'01-concetti.html',d:'Emissione stimolata, storia, CO₂ e fibra',k:'laser storia co2 fibra emissione stimolata cavità pompaggio'},
- {t:'Sorgenti laser e tecnologie',u:'02-fibra.html',d:'CW, QCW, MOPA, Q-switched, ultrafast, verde/UV, diodi diretti',k:'sorgenti tecnologia fibra iterbio yb cw qcw mopa q-switched ultrafast picosecondi femtosecondi seed risonatore duty cycle verde uv diodi diretti taglio saldatura marcatura'},
- {t:'Fisica del fascio',u:'03-fisica-del-fascio.html',d:'BPP, M², NA, fluenza, irradianza',k:'bpp m2 apertura numerica fluenza irradianza potenza picco energia'},
- {t:'Ottiche gaussiane',u:'04-ottiche-gaussiane.html',d:'Waist, Rayleigh, divergenza, focalizzazione',k:'gaussiano waist rayleigh divergenza lente fibra accoppiamento aberrazioni'},
- {t:'Sicurezza e normativa',u:'05-sicurezza-normativa.html',d:'Classi laser, DPI, norme, macchine e dual use 6A005',k:'sicurezza classi dpi occhiali od mpe en 60825 iso 11553 regolamento macchine ce dual use 6a005 export control uama eur-lex'},
- {t:'Materiali e gas di processo',u:'06-materiali-gas.html',d:'Metalli, assorbimento, ossigeno, azoto, argon',k:'acciaio inox alluminio rame ottone titanio gas ossigeno azoto argon aria elio'},
- {t:'Tavola periodica',u:'07-tavola-periodica.html',d:'118 elementi, categorie, laser e metallurgia',k:'tavola periodica elementi iterbio erbio tulio neodimio ferro cromo nichel rame alluminio titanio'},
- {t:'Metallurgia e sigle AISI',u:'06-materiali-gas.html',d:'Acciai 304 316 430, alluminio, rame, titanio',k:'metallurgia aisi 304 316 430 410 420 inox en uni alluminio rame ottone titanio nichel superleghe'},
- {t:'Fibre drogate',u:'02-fibra.html#fibre-drogate',d:'Yb Er Tm Ho Nd, core cladding, fotodarkening',k:'fibre drogate droganti iterbio erbio tulio olmio neodimio core cladding fotodarkening codroganti'},
- {t:'Calcolatori',u:'08-calcolatori.html',d:'Tutti gli strumenti di calcolo',k:'calcolatori calcolatore strumenti spot rayleigh impulso irradianza dual use'},
- {t:'Calcolatore BPP e M²',u:'08.1-calc-bpp-m2.html',d:'Da BPP a M² e viceversa',k:'bpp m2 qualità fascio diffrazione calcolatore'},
- {t:'Calcolatore spot e Rayleigh',u:'08.2-calc-spot-rayleigh.html',d:'Spot focale, Rayleigh, profondità di fuoco',k:'spot focale rayleigh profondità fuoco calcolatore'},
- {t:'Calcolatore spot da BPP, NA o fibra',u:'08.3-calc-spot-bpp-na.html',d:'Spot da BPP, core fibra o NA',k:'spot bpp na apertura numerica core fibra ingrandimento calcolatore'},
- {t:'Calcolatore impulso e fluenza',u:'08.4-calc-impulso-fluenza.html',d:'Energia, picco e fluenza',k:'impulso energia potenza picco fluenza calcolatore'},
- {t:'Calcolatore irradianza',u:'08.5-calc-irradianza.html',d:'Potenza per superficie, gaussiano e top-hat',k:'irradianza intensità w/cm2 mw/cm2 gaussiano top-hat calcolatore'},
- {t:'Verifica dual use 6A005',u:'08.6-calc-dual-use.html',d:'Soglie export laser 2026, Allegato I UE',k:'dual use export 6a005 controllo esportazioni licenza uama calcolatore'}
-];
+const INDEX=(typeof SEARCH_INDEX!=="undefined"?SEARCH_INDEX:[]);
 const fmt=(v,u='')=>Number.isFinite(v)?v.toLocaleString('it-IT',{maximumSignificantDigits:5})+(u?' '+u:''):'—';
 
 /* ---------- Verifica dual use 6A005.a/b (Reg. delegato UE 2026/2288) ----------
@@ -209,15 +192,29 @@ if(typeof document!=='undefined'){
  });
  mobileNav.addEventListener?.('change',syncNavMode);
  syncNavMode();
+ const SYNONYMS={itterbio:['ytterbium','yb'],ytterbium:['itterbio','yb'],erbio:['erbium','er'],erbium:['erbio','er'],tulio:['thulium','tm'],thulium:['tulio','tm'],neodimio:['neodymium','nd'],neodymium:['neodimio','nd'],saldatura:['welding','giunto'],welding:['saldatura'],taglio:['cutting'],cutting:['taglio'],marcatura:['marking','incisione'],marking:['marcatura'],pulizia:['cleaning'],cleaning:['pulizia'],rame:['copper','cu'],copper:['rame','cu'],alluminio:['aluminium','aluminum','al'],acciaio:['steel','ferro','fe'],steel:['acciaio'],azoto:['nitrogen','n2'],nitrogen:['azoto'],ossigeno:['oxygen','o2'],oxygen:['ossigeno'],argon:['ar'],elio:['helium','he'],helium:['elio'],fascio:['beam'],beam:['fascio'],impulso:['pulse','pulsato'],pulse:['impulso'],sicurezza:['safety'],safety:['sicurezza']};
+ const normSearch=v=>String(v||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/²/g,'2').replace(/µ/g,'u');
+ const escHtml=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  document.querySelectorAll('[data-search]').forEach(input=>{
   const box=input.parentElement.querySelector('.search-results');
+  input.setAttribute('aria-label','Ricerca nel sito');
   input.addEventListener('input',()=>{
-   const q=input.value.trim().toLowerCase();
+   const raw=input.value.trim(),q=normSearch(raw);
    if(q.length<2){box.innerHTML='';box.hidden=true;return}
-   const hits=INDEX.filter(x=>(x.t+' '+x.d+' '+x.k).toLowerCase().includes(q));
-   box.innerHTML=hits.length?hits.map(x=>`<a href="${x.u}"><strong>${x.t}</strong><small>${x.d}</small></a>`).join(''):'<a href="#">Nessun risultato<small>Termini suggeriti: BPP, rame, azoto, sicurezza</small></a>';
+   const terms=[...new Set(q.split(/\s+/).flatMap(t=>[t,...(SYNONYMS[t]||[]).map(normSearch)]))];
+   const hits=INDEX.map(x=>{
+     const title=normSearch(x.t),body=normSearch((x.d||'')+' '+(x.k||'')+' '+(x.x||''));
+     let score=0; terms.forEach(t=>{if(title.includes(t))score+=8; if(body.includes(t))score+=body.split(t).length-1;});
+     if(title.includes(q))score+=20; if(body.includes(q))score+=10;
+     let excerpt=x.d||'';
+     const pos=normSearch(x.x||'').indexOf(terms[0]);
+     if(pos>=0)excerpt=(pos>70?'…':'')+(x.x||'').slice(Math.max(0,pos-70),pos+190)+'…';
+     return {...x,score,excerpt};
+   }).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,10);
+   box.innerHTML=hits.length?hits.map(x=>`<a href="${escHtml(x.u)}"><strong>${escHtml(x.t)}</strong><span class="excerpt">${escHtml(x.excerpt)}</span></a>`).join(''):'<a href="10-glossario.html">Nessun risultato<small>Consultare glossario e indice degli argomenti</small></a>';
    box.hidden=false;
   });
+  input.addEventListener('keydown',e=>{if(e.key==='Escape'){box.hidden=true;input.blur();}});
   document.addEventListener('click',e=>{if(!input.parentElement.contains(e.target))box.hidden=true});
  });
  const bind=(ids,fn)=>{ids.forEach(id=>$(id)?.addEventListener('input',fn));ids.forEach(id=>$(id)?.addEventListener('change',fn));fn();};

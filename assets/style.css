@@ -1,4 +1,4 @@
-:root{--blue:#0057b8;--blue2:#003a75;--cyan:#00a3d9;--ink:#17212b;--muted:#5b6b7a;--line:#d8e2ec;--bg:#f5f8fb;--card:#fff;--accent:#e8f3fc;--warn:#fff4e5;--radius:14px;--max:1180px}
+:root{--blue:#0057b8;--blue2:#003a75;--cyan:#00a3d9;--ink:#17212b;--muted:#43576a;--line:#d8e2ec;--bg:#f5f8fb;--card:#fff;--accent:#e8f3fc;--warn:#fff4e5;--radius:14px;--max:1180px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.65}
 a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
 .skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;background:#fff;padding:.6rem 1rem;z-index:99}
@@ -161,3 +161,17 @@ a.nav-direct{text-decoration:none}
 }
 
 .tech-diagram{margin:1.4rem 0;padding:1rem;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow-x:auto}.tech-diagram svg{display:block;width:100%;min-width:760px;height:auto}.tech-diagram figcaption{color:var(--muted);font-size:.9rem;margin-top:.7rem}
+
+/* --- Struttura enciclopedica, processi, glossario, stampa --- */
+.breadcrumb{font-size:.9rem;color:var(--muted);margin:0 0 1rem}.breadcrumb ol{display:flex;flex-wrap:wrap;gap:.35rem;list-style:none;margin:0;padding:0}.breadcrumb li+li:before{content:"›";margin-right:.35rem;color:var(--muted)}
+.definition-box{border-left:6px solid #2e7d32;background:#f1f8f2;border-radius:0 14px 14px 0;padding:1rem 1.25rem;margin:1rem 0 1.4rem}.definition-box h2{font-size:1rem;text-transform:uppercase;letter-spacing:.12em;margin:0 0 .35rem;color:#14532d}.definition-box p{margin:.2rem 0 .7rem;font-size:1.05rem}
+.tag-list{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;margin:.6rem 0 0;padding:0}.tag-list li{background:#fff;border:1px solid #b9d8c0;color:#14532d;border-radius:999px;padding:.16rem .6rem;font-size:.82rem;font-weight:700}
+.encyclopedia-toc{margin:1rem 0 2rem}.encyclopedia-toc h2{font-size:1.05rem;margin:0}.encyclopedia-toc ol{columns:2;column-gap:2.5rem}.encyclopedia-toc li{break-inside:avoid;margin:.25rem 0}
+.see-also{border-top:1px solid var(--line);margin-top:3rem;padding-top:.4rem}.see-also h2{font-size:1.25rem;margin-bottom:.4rem}.page-meta{color:var(--muted);font-size:.9rem;border-top:1px dashed var(--line);padding-top:.8rem}
+.term-link{border-bottom:1px dotted var(--blue);font-weight:600}
+.az-index{display:flex;flex-wrap:wrap;gap:.45rem;margin:1rem 0}.az-index a{border:1px solid var(--line);border-radius:999px;padding:.35rem .7rem;font-weight:800;background:#fff}
+.glossary{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}.glossary-item{border:1px solid var(--line);border-radius:12px;padding:1rem;background:#fff}.glossary-item dt{font-weight:850;color:var(--blue2)}.glossary-item dt span{color:var(--muted);font-weight:650;font-size:.9rem}.glossary-item dd{margin:.35rem 0 0}
+.search-results{max-height:min(70vh,560px);overflow:auto}.search-results mark{background:#fff0b3;padding:0 .08em;border-radius:2px}.search-results .excerpt{display:block;color:#43576a;font-size:.88rem;line-height:1.45;margin-top:.2rem}
+@media(max-width:900px){.encyclopedia-toc ol{columns:1}.glossary{grid-template-columns:1fr}.definition-box{padding:.9rem 1rem}.breadcrumb{font-size:.86rem}.tech-diagram{margin-left:-1rem;margin-right:-1rem;border-radius:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media print{header.site,.topbar,.search,.btn,.menu-toggle,.breadcrumb,.encyclopedia-toc,.az-index,footer{display:none!important}body{font-size:10.5pt;line-height:1.5;color:#000}main{padding:0}.wrap{max-width:none;padding:0}.hero{border:0;background:#fff}.hero-grid{display:block;padding:0 0 1rem}.hero-art{display:none}h1{font-size:24pt}h2{font-size:16pt;break-after:avoid}h3{break-after:avoid}.card,.definition-box,.glossary-item,figure,table{break-inside:avoid;box-shadow:none}a{color:#000;text-decoration:none}.refs a[href^="http"]:after{content:" (" attr(href) ")";font-size:8pt;overflow-wrap:anywhere}.formula-spoiler{background:#fff;color:#000;border:1px solid #999}.formula-spoiler .formula-body{display:block!important}.formula-hint{display:none}}
