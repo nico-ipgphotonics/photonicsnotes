@@ -9,7 +9,7 @@ Repository: `nico-ipgphotonics/photonicsnotes`. Ramo di prova per questa revisio
 - Grafica pulita di tipo industriale, identità originale Photonics Notes.
 - Contenuti enciclopedici con definizioni, indice di pagina, collegamenti incrociati, “Vedi anche”, riferimenti e data di aggiornamento.
 - Taglio proprio: processo industriale, materiali, gas, sicurezza e strumenti pratici.
-- Fonti esterne citate nelle pagine; testi e immagini di terzi non vengono copiati. RP Photonics è usato come riferimento concettuale e bibliografico, IPG Photonics solo come riferimento grafico generale, senza affiliazione.
+- Testi e immagini di terzi non vengono copiati.
 - Nessun riferimento personale e nessuna informazione interna aziendale.
 
 ## Struttura
