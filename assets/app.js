@@ -2,18 +2,21 @@
 /* Photonics Notes — ricerca interna, calcolatori, verifica dual use 6A005 (orientativa) */
 const INDEX=[
  {t:'Concetti del laser',u:'01-concetti.html',d:'Emissione stimolata, storia, CO₂ e fibra',k:'laser storia co2 fibra emissione stimolata cavità pompaggio'},
- {t:'Sorgenti in fibra',u:'02-fibra.html',d:'CW, QCW, MOPA, ultrafast e applicazioni',k:'cw qcw mopa nanosecondi ultrafast verde uv applicazioni taglio saldatura marcatura'},
+ {t:'Sorgenti in fibra',u:'02-fibra.html',d:'CW, QCW, MOPA, ultrafast e applicazioni',k:'cw qcw mopa nanosecondi ultrafast verde uv applicazioni taglio saldatura marcatura fibre drogate yb er tm ho nd'},
  {t:'Fisica del fascio',u:'03-fisica-del-fascio.html',d:'BPP, M², NA, fluenza, irradianza',k:'bpp m2 apertura numerica fluenza irradianza potenza picco energia'},
  {t:'Ottiche gaussiane',u:'04-ottiche-gaussiane.html',d:'Waist, Rayleigh, divergenza, focalizzazione',k:'gaussiano waist rayleigh divergenza lente fibra accoppiamento aberrazioni'},
  {t:'Sicurezza e normativa',u:'05-sicurezza-normativa.html',d:'Classi laser, DPI, norme e macchine',k:'sicurezza classi dpi occhiali od mpe en 60825 iso 11553 regolamento macchine ce'},
  {t:'Materiali e gas di processo',u:'06-materiali-gas.html',d:'Metalli, assorbimento, ossigeno, azoto, argon',k:'acciaio inox alluminio rame ottone titanio gas ossigeno azoto argon aria elio'},
- {t:'Calcolatori',u:'07-calcolatori.html',d:'Tutti gli strumenti di calcolo',k:'calcolatori calcolatore strumenti spot rayleigh impulso irradianza dual use'},
- {t:'Calcolatore BPP e M²',u:'07.1-calc-bpp-m2.html',d:'Da BPP a M² e viceversa',k:'bpp m2 qualità fascio diffrazione calcolatore'},
- {t:'Calcolatore spot e Rayleigh',u:'07.2-calc-spot-rayleigh.html',d:'Spot focale, Rayleigh, profondità di fuoco',k:'spot focale rayleigh profondità fuoco calcolatore'},
- {t:'Calcolatore spot da BPP, NA o fibra',u:'07.3-calc-spot-bpp-na.html',d:'Spot da BPP, core fibra o NA',k:'spot bpp na apertura numerica core fibra ingrandimento calcolatore'},
- {t:'Calcolatore impulso e fluenza',u:'07.4-calc-impulso-fluenza.html',d:'Energia, picco e fluenza',k:'impulso energia potenza picco fluenza calcolatore'},
- {t:'Calcolatore irradianza',u:'07.5-calc-irradianza.html',d:'Potenza per superficie, gaussiano e top-hat',k:'irradianza intensità w/cm2 mw/cm2 gaussiano top-hat calcolatore'},
- {t:'Verifica dual use 6A005',u:'07.6-calc-dual-use.html',d:'Soglie export laser 2026, Allegato I UE',k:'dual use export 6a005 controllo esportazioni licenza uama calcolatore'}
+ {t:'Tavola periodica',u:'07-tavola-periodica.html',d:'118 elementi, categorie, laser e metallurgia',k:'tavola periodica elementi iterbio erbio tulio neodimio ferro cromo nichel rame alluminio titanio'},
+ {t:'Metallurgia e sigle AISI',u:'06-materiali-gas.html',d:'Acciai 304 316 430, alluminio, rame, titanio',k:'metallurgia aisi 304 316 430 410 420 inox en uni alluminio rame ottone titanio nichel superleghe'},
+ {t:'Fibre drogate',u:'02-fibra.html',d:'Yb Er Tm Ho Nd, core cladding, fotodarkening',k:'fibre drogate droganti iterbio erbio tulio olmio neodimio core cladding fotodarkening codroganti'},
+ {t:'Calcolatori',u:'08-calcolatori.html',d:'Tutti gli strumenti di calcolo',k:'calcolatori calcolatore strumenti spot rayleigh impulso irradianza dual use'},
+ {t:'Calcolatore BPP e M²',u:'08.1-calc-bpp-m2.html',d:'Da BPP a M² e viceversa',k:'bpp m2 qualità fascio diffrazione calcolatore'},
+ {t:'Calcolatore spot e Rayleigh',u:'08.2-calc-spot-rayleigh.html',d:'Spot focale, Rayleigh, profondità di fuoco',k:'spot focale rayleigh profondità fuoco calcolatore'},
+ {t:'Calcolatore spot da BPP, NA o fibra',u:'08.3-calc-spot-bpp-na.html',d:'Spot da BPP, core fibra o NA',k:'spot bpp na apertura numerica core fibra ingrandimento calcolatore'},
+ {t:'Calcolatore impulso e fluenza',u:'08.4-calc-impulso-fluenza.html',d:'Energia, picco e fluenza',k:'impulso energia potenza picco fluenza calcolatore'},
+ {t:'Calcolatore irradianza',u:'08.5-calc-irradianza.html',d:'Potenza per superficie, gaussiano e top-hat',k:'irradianza intensità w/cm2 mw/cm2 gaussiano top-hat calcolatore'},
+ {t:'Verifica dual use 6A005',u:'08.6-calc-dual-use.html',d:'Soglie export laser 2026, Allegato I UE',k:'dual use export 6a005 controllo esportazioni licenza uama calcolatore'}
 ];
 const fmt=(v,u='')=>Number.isFinite(v)?v.toLocaleString('it-IT',{maximumSignificantDigits:5})+(u?' '+u:''):'—';
 
@@ -246,4 +249,15 @@ if(typeof document!=='undefined'){
    el.className='result du-'+r.status;
    el.innerHTML='<strong>'+titles[r.status]+'.</strong> '+r.reason+' <span class="small">Verifica orientativa: controllare testo vigente e autorità competente.</span>';
  });
+}
+
+/* Tavola periodica: dettaglio elemento */
+if(typeof document!=='undefined'){
+ const detail=document.getElementById('element-detail');
+ if(detail){
+  document.querySelectorAll('.el[data-sym]').forEach(btn=>{
+   const show=()=>{detail.innerHTML='<h2>Dettaglio elemento</h2><p><strong>'+btn.dataset.sym+' — '+btn.dataset.name+' ('+btn.dataset.z+')</strong> · Massa atomica ~'+btn.dataset.mass+' · '+btn.dataset.cat+'. '+btn.dataset.note+'</p><p class="small">Seleziona un altro elemento nella tavola per aggiornare questo riquadro.</p>';};
+   btn.addEventListener('click',show); btn.addEventListener('focus',show);
+  });
+ }
 }

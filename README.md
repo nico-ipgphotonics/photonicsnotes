@@ -15,13 +15,13 @@ Nessun riferimento personale nei contenuti e nessuna affiliazione ad aziende del
 - `04-ottiche-gaussiane.html` — waist, Rayleigh, divergenza, focalizzazione
 - `05-sicurezza-normativa.html` — classi laser, DPI, norme e Regolamento Macchine
 - `06-materiali-gas.html` — metalli, assorbimento e gas di processo
-- `07-calcolatori.html` — indice dei calcolatori, uno strumento per pagina:
-  - `07.1-calc-bpp-m2.html` — BPP ↔ M²
-  - `07.2-calc-spot-rayleigh.html` — spot focale, Rayleigh, profondità di fuoco
-  - `07.3-calc-spot-bpp-na.html` — spot da BPP/focale, core di fibra o NA
-  - `07.4-calc-impulso-fluenza.html` — energia impulso, potenza di picco, fluenza
-  - `07.5-calc-irradianza.html` — irradianza media/di picco, gaussiano e top-hat
-  - `07.6-calc-dual-use.html` — verifica orientativa dual use voce 6A005 (Reg. delegato UE 2026/2288, in vigore dal 20/11/2026); non è consulenza legale
+- `08-calcolatori.html` — indice dei calcolatori, uno strumento per pagina:
+  - `08.1-calc-bpp-m2.html` — BPP ↔ M²
+  - `08.2-calc-spot-rayleigh.html` — spot focale, Rayleigh, profondità di fuoco
+  - `08.3-calc-spot-bpp-na.html` — spot da BPP/focale, core di fibra o NA
+  - `08.4-calc-impulso-fluenza.html` — energia impulso, potenza di picco, fluenza
+  - `08.5-calc-irradianza.html` — irradianza media/di picco, gaussiano e top-hat
+  - `08.6-calc-dual-use.html` — verifica orientativa dual use voce 6A005 (Reg. delegato UE 2026/2288, in vigore dal 20/11/2026); non è consulenza legale
 - `assets/style.css`, `assets/app.js` — stile, ricerca interna e calcolatori
 - `.nojekyll` — dice a GitHub Pages di servire i file così come sono, senza elaborazione Jekyll
 
@@ -63,6 +63,17 @@ Esempio con `photonicsnotes.com` principale e `photonicsnotes.it` in redirect (d
 
 Verifica sempre valori DNS e procedura nella documentazione GitHub vigente:
 <https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site>
+
+## Struttura
+
+- `01-concetti.html` — Concetti del laser
+- `02-fibra.html` — Sorgenti in fibra, incluse fibre drogate
+- `03-fisica-del-fascio.html` — Fisica del fascio
+- `04-ottiche-gaussiane.html` — Ottiche gaussiane
+- `05-sicurezza-normativa.html` — Sicurezza e normativa
+- `06-materiali-gas.html` — Materiali, metallurgia e gas
+- `07-tavola-periodica.html` — Tavola periodica
+- `08-calcolatori.html` e `08.1`–`08.6` — Calcolatori, inclusa irradianza `08.5`
 
 ## Note
 

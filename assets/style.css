@@ -73,3 +73,35 @@ p,li,td,th{overflow-wrap:break-word}
  .hero-art{padding:.7rem;border-radius:16px}
  .note{padding:.9rem 1rem}
 }
+
+/* --- Formule spoiler, evidenze, tavola periodica --- */
+.formula-spoiler{background:#0d2138;color:#eaf5ff;border-radius:12px;margin:1rem 0;overflow:hidden}
+.formula-spoiler summary{cursor:pointer;padding:.85rem 1.1rem;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;overflow-x:auto;list-style:none}
+.formula-spoiler summary::-webkit-details-marker{display:none}
+.formula-spoiler summary:focus-visible{outline:3px solid #ffb703;outline-offset:-3px}
+.formula-label{display:inline-block;background:#0057b8;color:#fff;border-radius:999px;padding:.1rem .55rem;font-family:Inter,system-ui,sans-serif;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-right:.7rem;vertical-align:middle}
+.formula-text b{color:#7dd3fc}
+.formula-hint{float:right;color:#9fd8f5;font-family:Inter,system-ui,sans-serif;font-size:.8rem;font-weight:700}
+.formula-hint:before{content:"+ "}
+.formula-spoiler[open] .formula-hint:before{content:"− "}
+.formula-explain{font-size:.88rem;line-height:1.6;color:#d7e9f8;border-top:1px solid rgba(255,255,255,.18);padding:.85rem 1.1rem 1rem;background:rgba(255,255,255,.04)}
+.note.highlight{border-left-color:#e69c00;background:#fff8ea}
+.highlight-card{border:2px solid #e69c00;background:#fffaf0}
+.periodic-legend{display:flex;flex-wrap:wrap;gap:.45rem .9rem;margin:1rem 0;font-size:.88rem}
+.legend-item{display:inline-flex;align-items:center;gap:.35rem}
+.swatch{width:16px;height:16px;border-radius:4px;border:1px solid #b9c9d8;display:inline-block}
+.periodic-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:14px;padding:.7rem;background:#fbfdff}
+.periodic-grid{display:grid;grid-template-columns:repeat(18,minmax(58px,1fr));gap:4px;min-width:1120px}
+.el{appearance:none;border:1px solid rgba(0,40,80,.18);border-radius:8px;min-height:64px;padding:.3rem .2rem;cursor:pointer;font:inherit;color:#17212b;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0}
+.el:hover{filter:brightness(1.06)}
+.el:focus-visible{outline:3px solid #ffb703;outline-offset:1px}
+.el-z{font-size:.62rem;color:#43576a;line-height:1}
+.el-sym{font-size:1.08rem;font-weight:850;line-height:1.15}
+.el-name{font-size:.56rem;line-height:1.1;text-align:center;overflow-wrap:anywhere}
+.el.relevant{box-shadow:inset 0 0 0 3px #e69c00}
+.el.placeholder{cursor:default;background:#eef4fa;color:#5b6b7a}
+.cat-alkali{background:#ffd6d6}.cat-alkaline{background:#ffe7c2}.cat-transition{background:#fff3b0}.cat-post{background:#d9edc2}.cat-metalloid{background:#bfe8d8}.cat-nonmetal{background:#c7e9f7}.cat-halogen{background:#d8d2f7}.cat-noble{background:#f3d1f4}.cat-lanthanide{background:#ffd9ec}.cat-actinide{background:#e6c9f5}.cat-unknown{background:#e3e8ee}
+.relevant-swatch{background:#fff;box-shadow:inset 0 0 0 3px #e69c00}
+.element-detail{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem 1.3rem;margin:1.2rem 0}
+.element-detail h2{margin-top:0}
+@media(max-width:900px){.periodic-grid{min-width:1040px}.el{min-height:60px}.formula-hint{float:none;display:block;margin-top:.35rem}.formula-spoiler summary{padding:.8rem .9rem}}
