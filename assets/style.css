@@ -175,3 +175,6 @@ a.nav-direct{text-decoration:none}
 @media(max-width:900px){.encyclopedia-toc ol{columns:1}.glossary{grid-template-columns:1fr}.definition-box{padding:.9rem 1rem}.breadcrumb{font-size:.86rem}.tech-diagram{margin-left:-1rem;margin-right:-1rem;border-radius:0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 @media print{header.site,.topbar,.search,.btn,.menu-toggle,.breadcrumb,.encyclopedia-toc,.az-index,footer{display:none!important}body{font-size:10.5pt;line-height:1.5;color:#000}main{padding:0}.wrap{max-width:none;padding:0}.hero{border:0;background:#fff}.hero-grid{display:block;padding:0 0 1rem}.hero-art{display:none}h1{font-size:24pt}h2{font-size:16pt;break-after:avoid}h3{break-after:avoid}.card,.definition-box,.glossary-item,figure,table{break-inside:avoid;box-shadow:none}a{color:#000;text-decoration:none}.refs a[href^="http"]:after{content:" (" attr(href) ")";font-size:8pt;overflow-wrap:anywhere}.formula-spoiler{background:#fff;color:#000;border:1px solid #999}.formula-spoiler .formula-body{display:block!important}.formula-hint{display:none}}
+
+/* Indice pagina con sottosezioni (04 · Propagazione del fascio) */
+.encyclopedia-toc ol ol{columns:1;margin:.2rem 0 .45rem;padding-left:1.15rem;font-size:.94rem}
