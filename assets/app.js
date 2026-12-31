@@ -5,7 +5,7 @@ const INDEX=[
  {t:'Sorgenti in fibra',u:'02-fibra.html',d:'CW, QCW, MOPA, ultrafast e applicazioni',k:'cw qcw mopa nanosecondi ultrafast verde uv applicazioni taglio saldatura marcatura fibre drogate yb er tm ho nd'},
  {t:'Fisica del fascio',u:'03-fisica-del-fascio.html',d:'BPP, M², NA, fluenza, irradianza',k:'bpp m2 apertura numerica fluenza irradianza potenza picco energia'},
  {t:'Ottiche gaussiane',u:'04-ottiche-gaussiane.html',d:'Waist, Rayleigh, divergenza, focalizzazione',k:'gaussiano waist rayleigh divergenza lente fibra accoppiamento aberrazioni'},
- {t:'Sicurezza e normativa',u:'05-sicurezza-normativa.html',d:'Classi laser, DPI, norme e macchine',k:'sicurezza classi dpi occhiali od mpe en 60825 iso 11553 regolamento macchine ce'},
+ {t:'Sicurezza e normativa',u:'05-sicurezza-normativa.html',d:'Classi laser, DPI, norme, macchine e dual use 6A005',k:'sicurezza classi dpi occhiali od mpe en 60825 iso 11553 regolamento macchine ce dual use 6a005 export control uama eur-lex'},
  {t:'Materiali e gas di processo',u:'06-materiali-gas.html',d:'Metalli, assorbimento, ossigeno, azoto, argon',k:'acciaio inox alluminio rame ottone titanio gas ossigeno azoto argon aria elio'},
  {t:'Tavola periodica',u:'07-tavola-periodica.html',d:'118 elementi, categorie, laser e metallurgia',k:'tavola periodica elementi iterbio erbio tulio neodimio ferro cromo nichel rame alluminio titanio'},
  {t:'Metallurgia e sigle AISI',u:'06-materiali-gas.html',d:'Acciai 304 316 430, alluminio, rame, titanio',k:'metallurgia aisi 304 316 430 410 420 inox en uni alluminio rame ottone titanio nichel superleghe'},
@@ -28,14 +28,14 @@ function evaluateDualUse(x){
  if(x.ambito && x.ambito!=='nontunabile')
   return out('insufficient','fuori ambito','Questa verifica copre solo laser non accordabili 6A005.a/b. Per accordabili, semiconduttori/diodi, CO₂/eccimeri/chimici, conversione di frequenza, componenti e sistemi valgono altre voci (6A005.c/d, 6A205 e seguenti): consultare il testo ufficiale.');
  const lam=x.lambda, P=x.power;
- if(!Number.isFinite(lam)||lam<=0) return out('insufficient','','Inserisci la lunghezza d’onda in nm.');
+ if(!Number.isFinite(lam)||lam<=0) return out('insufficient','','Specificare la lunghezza d’onda in nm.');
  let mode=null;
  if(Number.isFinite(x.m2)) mode=x.m2<1.3?'single':'multi';
  else if(x.mode==='single'||x.mode==='multi') mode=x.mode;
  const modeTxt=mode==='single'?'singolo modo':mode==='multi'?'multimodo':'modo non noto';
  if(x.regime==='pulsed') return evalPulsed(x,lam,P,mode,modeTxt,out);
  /* CW 6A005.a */
- if(!Number.isFinite(P)||P<0) return out('insufficient','','Inserisci la potenza di uscita CW in W.');
+ if(!Number.isFinite(P)||P<0) return out('insufficient','','Specificare la potenza di uscita CW in W.');
  const simple=(code,thr,label)=>P>thr
    ?out('controlled',code,`Potenza ${fmt(P,'W')} superiore alla soglia di ${fmt(thr,'W')} per ${label} (${code}).`)
    :out('not',code,`Potenza ${fmt(P,'W')} non superiore alla soglia di ${fmt(thr,'W')} per ${label} (${code}).`);
@@ -44,7 +44,7 @@ function evaluateDualUse(x){
    if(mode==='multi')return simple(code+'.b',mThr,label+', multimodo');
    if(P>mThr)return out('controlled',code,`Potenza ${fmt(P,'W')} superiore anche alla soglia multimodo di ${fmt(mThr,'W')} per ${label} (${code}): controllato a prescindere dal modo.`);
    if(P<=sThr)return out('not',code,`Potenza ${fmt(P,'W')} non superiore nemmeno alla soglia singolo modo di ${fmt(sThr,'W')} per ${label} (${code}).`);
-   return out('insufficient',code,`Potenza tra soglia singolo modo (${fmt(sThr,'W')}) e multimodo (${fmt(mThr,'W')}) per ${label}: serve M² (singolo modo se M² < 1,3) o il modo trasversale.`);
+   return out('insufficient',code,`Potenza tra soglia singolo modo (${fmt(sThr,'W')}) e multimodo (${fmt(mThr,'W')}) per ${label}: sono necessari M² (singolo modo se M² < 1,3) o il modo trasversale.`);
  };
  if(lam<150) return simple('6A005.a.1',1,'λ < 150 nm');
  if(lam<=510){
@@ -61,7 +61,7 @@ function evaluateDualUse(x){
      if(P>2000) return out('controlled','6A005.a.6.a.2',`Singolo modo ${fmt(P,'W')} > 2 kW (6A005.a.6.a.2, soglia alzata da 1 kW nel 2026).`);
      if(Number.isFinite(bw)&&bw>=40&&bw<100&&P>1500) return out('controlled','6A005.a.6.a.3',`Singolo modo ${fmt(P,'W')} > 1,5 kW con banda spettrale ${fmt(bw,'GHz')} tra 40 e 100 GHz (6A005.a.6.a.3, regola nuova 2026).`);
      if(P<=500) return out('not','6A005.a.6.a',`Singolo modo ${fmt(P,'W')} ≤ 500 W: nessuna regola 6A005.a.6.a scatta.`);
-     if(!Number.isFinite(bw)) return out('insufficient','6A005.a.6.a',`Singolo modo ${fmt(P,'W')} tra 500 W e 2 kW: serve la larghezza di banda spettrale (GHz) per applicare a.6.a.1/a.6.a.3.`);
+     if(!Number.isFinite(bw)) return out('insufficient','6A005.a.6.a',`Singolo modo ${fmt(P,'W')} tra 500 W e 2 kW: è necessaria la larghezza di banda spettrale (GHz) per applicare a.6.a.1/a.6.a.3.`);
      return out('not','6A005.a.6.a',`Singolo modo ${fmt(P,'W')} con banda ${fmt(bw,'GHz')}: non scatta a.6.a.1 (banda < 40 GHz), a.6.a.2 (> 2 kW) né a.6.a.3 (> 1,5 kW e banda 40–100 GHz).`);
    }
    if(mode==='multi'){
@@ -80,7 +80,7 @@ function evaluateDualUse(x){
    }
    if(P>3000) return out('controlled','6A005.a.6',`Potenza ${fmt(P,'W')} > 3 kW a λ > 975–1150 nm: controllato sia da singolo modo (a.6.a.2) sia da multimodo (a.6.b), salvo eventuale decontrollo industriale multimodo da dimostrare.`);
    if(P<=500) return out('not','6A005.a.6',`Potenza ${fmt(P,'W')} ≤ 500 W a λ > 975–1150 nm: nessuna regola 6A005.a.6 scatta.`);
-   return out('insufficient','6A005.a.6','Potenza tra 500 W e 3 kW a λ > 975–1150 nm: serve M²/modo trasversale (e per il singolo modo la banda spettrale).');
+   return out('insufficient','6A005.a.6','Potenza tra 500 W e 3 kW a λ > 975–1150 nm: sono necessari M² o modo trasversale e, per il singolo modo, la banda spettrale.');
  }
  if(lam<=1555) return byMode('6A005.a.7',50,80,'λ > 1150–1555 nm');
  if(lam<=1850) return simple('6A005.a.8',1,'λ > 1555–1850 nm');
@@ -91,7 +91,7 @@ function evalPulsed(x,lam,P,mode,modeTxt,out){
  if(!(lam>975&&lam<=1150))
   return out('insufficient','6A005.b copertura parziale','Per i pulsati questa verifica applica in dettaglio solo la banda > 975–1150 nm. Per altre lunghezze d’onda pulsate le soglie 6A005.b vanno lette nel testo ufficiale: copertura parziale dichiarata.');
  const tau=x.tau; // secondi
- if(!Number.isFinite(tau)||tau<=0) return out('insufficient','6A005.b','Inserisci la durata di impulso con la sua unità.');
+ if(!Number.isFinite(tau)||tau<=0) return out('insufficient','6A005.b','Specificare la durata di impulso con la relativa unità.');
  let E=x.energy, peak=x.peak, avg=P;
  const prf=x.prf;
  if(!Number.isFinite(E)&&Number.isFinite(avg)&&Number.isFinite(prf)&&prf>0)E=avg/prf;
@@ -158,7 +158,7 @@ function evalPulsed(x,lam,P,mode,modeTxt,out){
  const rs=evalRules(rulesByMode.single), rm=evalRules(rulesByMode.multi);
  if(rm.hit)return out('controlled',code,`Pulsato ${band}: scatta anche da multimodo la regola “${rm.hit.label}” (${code}).`);
  if(rs.hit||rs.possible||rm.possible)
-   return out('insufficient',code,`Pulsato ${band}: serve M²/modo trasversale${rs.hit?' (da singolo modo scatterebbe “'+rs.hit.label+'”)':''} e dati completi per decidere.`);
+   return out('insufficient',code,`Pulsato ${band}: sono necessari M² o modo trasversale${rs.hit?' (da singolo modo scatterebbe “'+rs.hit.label+'”)':''} e dati completi per la valutazione.`);
  return out('not',code,`Pulsato ${band}: nessuna soglia ${code} superata, né da singolo modo né da multimodo.`);
 }
 if(typeof module!=='undefined'&&module.exports)module.exports={evaluateDualUse};
@@ -180,7 +180,7 @@ if(typeof document!=='undefined'){
    const q=input.value.trim().toLowerCase();
    if(q.length<2){box.innerHTML='';box.hidden=true;return}
    const hits=INDEX.filter(x=>(x.t+' '+x.d+' '+x.k).toLowerCase().includes(q));
-   box.innerHTML=hits.length?hits.map(x=>`<a href="${x.u}"><strong>${x.t}</strong><small>${x.d}</small></a>`).join(''):'<a href="#">Nessun risultato<small>Prova: BPP, rame, azoto, sicurezza…</small></a>';
+   box.innerHTML=hits.length?hits.map(x=>`<a href="${x.u}"><strong>${x.t}</strong><small>${x.d}</small></a>`).join(''):'<a href="#">Nessun risultato<small>Termini suggeriti: BPP, rame, azoto, sicurezza</small></a>';
    box.hidden=false;
   });
   document.addEventListener('click',e=>{if(!input.parentElement.contains(e.target))box.hidden=true});
@@ -188,16 +188,16 @@ if(typeof document!=='undefined'){
  const bind=(ids,fn)=>{ids.forEach(id=>$(id)?.addEventListener('input',fn));ids.forEach(id=>$(id)?.addEventListener('change',fn));fn();};
  bind(['bpp','bpp-lambda'],()=>{
    const el=$('bpp-out');if(!el)return;const bpp=num('bpp'),lam=num('bpp-lambda');
-   el.textContent=(bpp>0&&lam>0)?`M² ≈ ${fmt(Math.PI*bpp/lam)} · limite di diffrazione BPP₀ ≈ ${fmt(lam/Math.PI,'mm·mrad')}`:'Inserisci BPP e λ positivi.';
+   el.textContent=(bpp>0&&lam>0)?`M² ≈ ${fmt(Math.PI*bpp/lam)} · limite di diffrazione BPP₀ ≈ ${fmt(lam/Math.PI,'mm·mrad')}`:'Specificare valori positivi di BPP e λ.';
  });
  bind(['m2-in','m2-lambda'],()=>{
    const el=$('m2-out');if(!el)return;const m2=num('m2-in'),lam=num('m2-lambda');
-   el.textContent=(m2>0&&lam>0)?`BPP ≈ ${fmt(m2*lam/Math.PI,'mm·mrad')}`:'Inserisci M² e λ positivi.';
+   el.textContent=(m2>0&&lam>0)?`BPP ≈ ${fmt(m2*lam/Math.PI,'mm·mrad')}`:'Specificare valori positivi di M² e λ.';
  });
  bind(['spot-lambda','spot-m2','spot-f','spot-D'],()=>{
    const el=$('spot-out');if(!el)return;
    const lam=num('spot-lambda')*1e-6,m2=num('spot-m2'),f=num('spot-f')/1000,D=num('spot-D')/1000;
-   if(![lam,m2,f,D].every(v=>v>0)){el.textContent='Inserisci valori positivi.';return;}
+   if(![lam,m2,f,D].every(v=>v>0)){el.textContent='Specificare valori positivi.';return;}
    const d=4*lam*m2*f/(Math.PI*D),w=d/2,z=Math.PI*w*w/(m2*lam);
    el.textContent=`Diametro focale 1/e² ≈ ${fmt(d*1e6,'µm')} · zR ≈ ${fmt(z*1000,'mm')} · profondità di fuoco ≈ ${fmt(2*z*1000,'mm')} · NA ≈ ${fmt(D/(2*f))}`;
  });
@@ -212,7 +212,7 @@ if(typeof document!=='undefined'){
    }else{const na=num('sb-na');m2=num('sb-m2');
      if(na>0&&lam>0&&m2>0)dUm=2*lam*m2/(Math.PI*na)*1000;
    }
-   if(!(dUm>0)){el.textContent='Inserisci valori positivi per il metodo scelto.';return;}
+   if(!(dUm>0)){el.textContent='Specificare valori positivi per il metodo selezionato.';return;}
    let txt=`${extra}Diametro spot ≈ ${fmt(dUm,'µm')}`;
    if(lam>0&&m2>0){const w=dUm/2*1e-6,z=Math.PI*w*w/(m2*lam*1e-6);
      txt+=` · zR ≈ ${fmt(z*1000,'mm')} · profondità di fuoco ≈ ${fmt(2*z*1000,'mm')}`;}
@@ -221,13 +221,13 @@ if(typeof document!=='undefined'){
  bind(['pulse-p','pulse-f','pulse-tau','pulse-d'],()=>{
    const el=$('pulse-out');if(!el)return;
    const p=num('pulse-p'),f=num('pulse-f')*1000,tau=num('pulse-tau'),d=num('pulse-d');
-   if(![p,f,tau,d].every(v=>v>0)){el.textContent='Inserisci valori positivi.';return;}
+   if(![p,f,tau,d].every(v=>v>0)){el.textContent='Specificare valori positivi.';return;}
    const E=p/f,peak=E/(tau*1e-9),area=Math.PI*Math.pow(d*1e-4,2)/4,flu=E/area;
    el.textContent=`Energia impulso ≈ ${fmt(E*1000,'mJ')} · potenza di picco ≈ ${fmt(peak/1000,'kW')} · fluenza media ≈ ${fmt(flu,'J/cm²')} · fluenza di picco gaussiana ≈ ${fmt(2*flu,'J/cm²')}`;
  });
  bind(['irr-p','irr-d','irr-profile'],()=>{
    const el=$('irr-out');if(!el)return;const p=num('irr-p'),d=num('irr-d'),prof=$('irr-profile')?.value;
-   if(!(p>0&&d>0)){el.textContent='Inserisci potenza e diametro spot positivi.';return;}
+   if(!(p>0&&d>0)){el.textContent='Specificare valori positivi di potenza e diametro dello spot.';return;}
    const areaCm2=Math.PI*Math.pow(d*1e-4,2)/4,avg=p/areaCm2,peak=prof==='gauss'?2*avg:avg;
    el.textContent=`Area spot ≈ ${fmt(areaCm2,'cm²')} · irradianza media ≈ ${fmt(avg,'W/cm²')} (${fmt(avg/1e6,'MW/cm²')}) · irradianza di picco ${prof==='gauss'?'gaussiana':'top-hat'} ≈ ${fmt(peak,'W/cm²')} (${fmt(peak/1e6,'MW/cm²')} · ${fmt(peak*1e4,'W/m²')})`;
  });
@@ -256,7 +256,7 @@ if(typeof document!=='undefined'){
  const detail=document.getElementById('element-detail');
  if(detail){
   document.querySelectorAll('.el[data-sym]').forEach(btn=>{
-   const show=()=>{detail.innerHTML='<h2>Dettaglio elemento</h2><p><strong>'+btn.dataset.sym+' — '+btn.dataset.name+' ('+btn.dataset.z+')</strong> · Massa atomica ~'+btn.dataset.mass+' · '+btn.dataset.cat+'. '+btn.dataset.note+'</p><p class="small">Seleziona un altro elemento nella tavola per aggiornare questo riquadro.</p>';};
+   const show=()=>{detail.innerHTML='<h2>Dettaglio elemento</h2><p><strong>'+btn.dataset.sym+' — '+btn.dataset.name+' ('+btn.dataset.z+')</strong> · Massa atomica ~'+btn.dataset.mass+' · '+btn.dataset.cat+'. '+btn.dataset.note+'</p><p class="small">La selezione di un altro elemento nella tavola aggiorna questo riquadro.</p>';};
    btn.addEventListener('click',show); btn.addEventListener('focus',show);
   });
  }

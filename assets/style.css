@@ -105,3 +105,18 @@ p,li,td,th{overflow-wrap:break-word}
 .element-detail{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem 1.3rem;margin:1.2rem 0}
 .element-detail h2{margin-top:0}
 @media(max-width:900px){.periodic-grid{min-width:1040px}.el{min-height:60px}.formula-hint{float:none;display:block;margin-top:.35rem}.formula-spoiler summary{padding:.8rem .9rem}}
+
+/* --- Logo laser e formule interamente compresse --- */
+.logo-mark{width:44px;height:44px;border-radius:10px;background:none;box-shadow:none;flex:none}
+.logo-mark:after{content:none}
+.logo-mark svg{display:block;width:100%;height:100%}
+.formula-spoiler summary{display:flex;align-items:center;justify-content:space-between;gap:1rem;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;min-height:52px}
+.formula-label{margin-right:0;font-size:.82rem;text-transform:none;letter-spacing:.02em}
+.formula-hint{float:none;flex:none}
+.formula-hint:before{content:"+ "}
+.formula-spoiler[open] .formula-hint{font-size:0}
+.formula-spoiler[open] .formula-hint:before{content:"− Chiudi";font-size:.8rem}
+.formula-body{border-top:1px solid rgba(255,255,255,.18)}
+.formula-body .formula-text{padding:1rem 1.1rem .35rem;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:1.02rem;overflow-x:auto;white-space:normal}
+.formula-body .formula-explain{border-top:0;background:transparent;padding:.45rem 1.1rem 1rem}
+@media(max-width:900px){.logo-mark{width:38px;height:38px}.formula-spoiler summary{padding:.8rem .9rem}.formula-hint{display:inline;margin-top:0}.formula-body .formula-text{padding:.9rem .9rem .3rem}.formula-body .formula-explain{padding:.4rem .9rem .95rem}}
