@@ -2,7 +2,7 @@
 
 Riferimento tecnico indipendente sui laser industriali, in italiano: fondamenti, sorgenti, fisica del fascio, ottica, processi, materiali, gas, sicurezza, normativa, calcolatori e glossario.
 
-Repository: `nico-ipgphotonics/photonicsnotes`. Ramo di prova per questa revisione: `prove/enciclopedia`; il sito pubblico resta pubblicato da `main` finché il ramo non viene unito.
+Repository: `nicoz85/photonicsnotes`. Ramo di prova per questa revisione: `prove/enciclopedia`; il sito pubblico resta pubblicato da `main` finché il ramo non viene unito.
 
 ## Impostazione editoriale
 
